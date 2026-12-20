@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>TikTok bağlantısı</title></head>
+<body style="font:16px system-ui,sans-serif;max-width:600px;margin:40px auto;padding:0 20px">
+<h2>TikTok bağlantısı</h2>
+<p id="m">Kod okunuyor…</p>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code');
+  const err = p.get('error');
+  const m = document.getElementById('m');
+  if (code) {
+    m.textContent = 'Aşağıdaki kodu kopyalayıp uygulamaya yapıştırın:';
+    const t = document.createElement('textarea');
+    t.style.cssText = 'width:100%;height:90px';
+    t.value = code;
+    m.after(t);
+  } else {
+    m.textContent = 'Kod alınamadı' + (err ? ': ' + err : '.');
+  }
+</script>
+</body></html>
